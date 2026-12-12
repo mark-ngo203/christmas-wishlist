@@ -3,10 +3,14 @@
 //
 // priority: 'high' | 'medium' | 'low'
 // link (optional): where to find the item
+// image (optional): a file in public/images/ (e.g. 'images/sweater.jpg')
+//   or a full https:// URL. Without one, the frame shows `icon` instead.
+// icon (optional): emoji shown in the frame when there's no image
 export const wishlist = [
   {
     id: 1,
     name: 'Cozy knit sweater',
+    icon: '🧶',
     description: 'Something warm in forest green or deep red. Size M.',
     category: 'Clothing',
     priority: 'high',
@@ -15,6 +19,7 @@ export const wishlist = [
   {
     id: 2,
     name: 'Noise-cancelling headphones',
+    icon: '🎧',
     description: 'Over-ear, wireless, good battery life.',
     category: 'Tech',
     priority: 'high',
@@ -23,6 +28,7 @@ export const wishlist = [
   {
     id: 3,
     name: 'A good mystery novel',
+    icon: '📖',
     description: 'Surprise me! Anything you enjoyed reading this year.',
     category: 'Books',
     priority: 'medium',
@@ -31,6 +37,7 @@ export const wishlist = [
   {
     id: 4,
     name: 'Pour-over coffee kit',
+    icon: '☕',
     description: 'Dripper, filters, and a gooseneck kettle.',
     category: 'Home',
     priority: 'medium',
@@ -39,6 +46,7 @@ export const wishlist = [
   {
     id: 5,
     name: 'Board game night',
+    icon: '🎲',
     description: 'A cooperative or strategy game for 2–5 players.',
     category: 'Games',
     priority: 'low',
@@ -47,6 +55,7 @@ export const wishlist = [
   {
     id: 6,
     name: 'Scented candles',
+    icon: '🕯️',
     description: 'Pine, cinnamon, or anything that smells like the holidays.',
     category: 'Home',
     priority: 'low',

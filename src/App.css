@@ -1,205 +1,393 @@
+/* ---------- Background scene (layers, back to front) ----------
+   sky/moon/town: 0–1, lamp: 2, snow: 3, page content: 4 */
+.scene {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 91% 9%, rgba(240, 232, 205, 0.18) 0, rgba(240, 232, 205, 0.05) 9%, transparent 22%),
+    linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 55%, var(--night-3) 100%);
+}
+
+.moon {
+  position: absolute;
+  top: 5vh;
+  right: 6vw;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 40%, #fbf5e2, #e6dcbd 70%);
+  box-shadow: 0 0 40px 10px rgba(245, 236, 210, 0.18);
+}
+
+.town {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 240px;
+  z-index: 1;
+}
+
+.town svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lamp {
+  position: absolute;
+  left: 3vw;
+  bottom: 0;
+  height: 78vh;
+  z-index: 2;
+}
+
+.lamp svg {
+  display: block;
+  height: 100%;
+  width: auto;
+  overflow: visible;
+}
+
+.lamp__glow {
+  position: absolute;
+  left: 50%;
+  top: 11%;
+  width: 520px;
+  height: 520px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 190, 90, 0.42) 0%, rgba(255, 170, 70, 0.14) 28%, transparent 62%);
+  animation: flicker 5s infinite ease-in-out;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  42% { opacity: 0.9; }
+  45% { opacity: 0.78; }
+  48% { opacity: 0.95; }
+  70% { opacity: 0.88; }
+}
+
 .snowfall {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 0;
+  z-index: 3;
 }
 
+/* ---------- Page ---------- */
 .page {
   position: relative;
-  z-index: 1;
-  max-width: 1080px;
+  z-index: 4;
+  max-width: 980px;
   margin: 0 auto;
-  padding: 4rem 1.25rem 2rem;
+  padding: 4.5rem 1.5rem 280px;
 }
 
-/* Hero */
 .hero {
   text-align: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 3rem;
 }
 
 .hero__eyebrow {
   margin: 0;
+  font-style: italic;
   color: var(--gold);
-  letter-spacing: 0.3em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 .hero__title {
-  margin: 0.5rem 0;
-  font-family: 'Mountains of Christmas', cursive;
-  font-size: clamp(2.75rem, 8vw, 5rem);
-  line-height: 1.1;
-  color: #fff;
+  margin: 0.4rem 0 0.2rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 7vw, 4.8rem);
+  line-height: 1.05;
+  color: var(--cream);
   text-shadow:
-    0 0 18px rgba(242, 200, 107, 0.35),
-    0 2px 0 rgba(0, 0, 0, 0.4);
+    0 0 22px rgba(255, 181, 77, 0.35),
+    0 2px 0 rgba(0, 0, 0, 0.5);
 }
 
-.hero__countdown {
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 420px;
+  margin: 0.9rem auto 1.4rem;
+  color: var(--gold);
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.plaque {
+  position: relative;
   display: inline-block;
-  margin: 0.75rem 0 0;
-  padding: 0.4rem 1rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-muted);
-  font-size: 0.9rem;
+  margin: 0;
+  padding: 0.45rem 1.4rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #2a1d0a;
+  background: linear-gradient(180deg, #e2c27a, #b48a3c 55%, #9c7530);
+  border-radius: 4px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 4px 14px rgba(0, 0, 0, 0.5);
 }
 
-/* Filters */
+.plaque::before,
+.plaque::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f5e2b0, #6e5222);
+}
+
+.plaque::before { left: 7px; }
+.plaque::after { right: 7px; }
+
 .filters {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.5rem;
-  margin-bottom: 2rem;
+  margin-top: 2rem;
 }
 
 .filter {
-  padding: 0.45rem 1rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-muted);
+  padding: 0.3rem 1rem;
   font: inherit;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  color: var(--cream-dim);
+  background: rgba(10, 16, 30, 0.55);
+  border: 1px solid rgba(201, 162, 74, 0.35);
+  border-radius: 2px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
 }
 
 .filter:hover {
-  color: var(--text);
-  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--cream);
+  border-color: var(--gold);
 }
 
 .filter.is-active {
-  background: var(--red);
-  border-color: var(--red);
-  color: #fff;
+  color: #2a1d0a;
+  background: var(--gold);
+  border-color: var(--gold);
 }
 
 .filter:focus-visible,
-.wish-card__link:focus-visible {
-  outline: 2px solid var(--gold);
-  outline-offset: 2px;
+.row__link:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
 }
 
-/* Cards */
-.wish-grid {
+/* ---------- Gallery (zig-zag rows) ---------- */
+.gallery {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 1.25rem;
+  gap: 4.5rem;
 }
 
-.wish-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  padding: 1.25rem 1.25rem 1.1rem;
-  border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  background: rgba(15, 22, 42, 0.7);
-  backdrop-filter: blur(6px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-  transition: transform 0.2s, border-color 0.2s;
-}
-
-.wish-card::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 3px;
-  background: var(--accent);
-}
-
-.wish-card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.priority-high { --accent: var(--red); }
-.priority-medium { --accent: var(--gold); }
-.priority-low { --accent: var(--green); }
-
-.wish-card__top {
-  display: flex;
-  justify-content: space-between;
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
 }
 
-.wish-card__category {
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+.row--flip .frame {
+  order: 2;
 }
 
-.wish-card__priority {
-  padding: 0.15rem 0.55rem;
-  border-radius: 999px;
+.priority-high { --accent: #e0757b; }
+.priority-medium { --accent: var(--amber); }
+.priority-low { --accent: #8fbf98; }
+
+.frame {
+  --tilt: -1deg;
+  aspect-ratio: 4 / 3;
+  padding: 14px;
+  background: #2b1d10;
+  border: 2px solid var(--gold-dim);
+  box-shadow:
+    0 0 0 1px #000,
+    0 18px 40px rgba(0, 0, 0, 0.6),
+    inset 0 0 0 1px rgba(255, 220, 150, 0.15);
+  transform: rotate(var(--tilt));
+}
+
+.row--flip .frame {
+  --tilt: 1deg;
+}
+
+.frame__mat {
+  height: 100%;
+  padding: 14px;
+  background: var(--cream);
+  box-shadow: inset 0 0 18px rgba(90, 60, 20, 0.35);
+}
+
+.frame__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.15);
+  box-shadow: inset 0 0 0 1px rgba(80, 50, 20, 0.4);
+}
+
+.frame__img--placeholder {
+  display: grid;
+  place-items: center;
+  font-size: clamp(3.5rem, 9vw, 6rem);
+  background:
+    radial-gradient(circle at 50% 40%, rgba(255, 214, 140, 0.55), transparent 65%),
+    repeating-linear-gradient(45deg, rgba(120, 80, 30, 0.05) 0 2px, transparent 2px 6px),
+    linear-gradient(160deg, #d9c193, #b08d58);
+  filter: sepia(0.25) saturate(0.95);
+}
+
+.row__text {
+  padding: 0.5rem 0;
+  text-shadow: 0 1px 8px rgba(5, 8, 18, 0.9);
+}
+
+.row--flip .row__text {
+  text-align: right;
+}
+
+.row__tag {
+  display: inline-block;
+  padding-bottom: 2px;
+  font-style: italic;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
   color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
-  font-weight: 600;
+  border-bottom: 1px solid var(--accent);
 }
 
-.wish-card__name {
-  margin: 0.75rem 0 0.35rem;
-  font-size: 1.15rem;
-  font-weight: 600;
-  color: #fff;
+.row__category {
+  margin-left: 0.8rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream-dim);
 }
 
-.wish-card__desc {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.925rem;
-  flex: 1;
+.row__name {
+  margin: 0.7rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  color: var(--cream);
 }
 
-.wish-card__bottom {
+.row__desc {
+  margin: 0 0 1.1rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
+  color: var(--cream-dim);
+}
+
+.row__meta {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-top: 1rem;
-  font-size: 0.875rem;
+  gap: 1.4rem;
+  font-size: 1.1rem;
 }
 
-.wish-card__price {
-  color: var(--text);
-  font-weight: 500;
+.row--flip .row__meta {
+  justify-content: flex-end;
 }
 
-.wish-card__link {
-  color: var(--gold);
+.row__price {
+  color: var(--cream);
+}
+
+.row__link {
+  font-style: italic;
+  color: var(--amber);
   text-decoration: none;
+  border-bottom: 1px dotted var(--amber);
 }
 
-.wish-card__link:hover {
-  text-decoration: underline;
+.row__link:hover {
+  border-bottom-style: solid;
 }
 
 .footer {
-  margin-top: 3rem;
+  margin-top: 5rem;
   text-align: center;
-  color: var(--text-muted);
-  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--cream-dim);
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px) {
+  .page {
+    padding-top: 3rem;
+    padding-bottom: 180px;
+  }
+  .town {
+    height: 100px;
+  }
+  .lamp {
+    display: none;
+  }
+  .moon {
+    top: 14px;
+    right: 14px;
+    width: 34px;
+    height: 34px;
+  }
+  .gallery {
+    gap: 3.5rem;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .row--flip .frame {
+    order: 0;
+  }
+  .row--flip .row__text {
+    text-align: left;
+  }
+  .row--flip .row__meta {
+    justify-content: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wish-card,
+  .lamp__glow {
+    animation: none;
+  }
   .filter {
     transition: none;
-  }
-  .wish-card:hover {
-    transform: none;
   }
 }

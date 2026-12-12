@@ -1,6 +1,6 @@
 # christmas-wishlist
 
-A static Christmas wishlist page built with React + Vite, with a dark night-sky background and falling snow.
+A static Christmas wishlist page built with React + Vite: a snowy old town at night with a glowing street lamp, falling snow, and a zig-zag gallery of wishes.
 
 ## Development
 
@@ -11,7 +11,16 @@ npm run dev
 
 ## Editing the wishlist
 
-All items live in `src/data/wishlist.js`. Each item has a `name`, `description`, `category`, `priority` (`high`, `medium`, `low`), and optional `price` and `link`.
+All items live in `src/data/wishlist.js`. Each item has a `name`, `description`, `category`, `priority` (`high`, `medium`, `low`), and optional `price`, `link`, `image` and `icon`.
+
+The **View item →** link only appears on items that have a `link`.
+
+### Adding item pictures
+
+1. Put the picture in `public/images/`, for example `public/images/sweater.jpg`.
+2. Add `image: 'images/sweater.jpg'` to the item. A full `https://` URL also works.
+
+Pictures are cropped to fill a 4:3 frame. Items without an `image` show their `icon` emoji in the frame instead.
 
 ## Deploying to GitHub Pages
 

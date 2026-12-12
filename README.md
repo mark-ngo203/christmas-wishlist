@@ -11,7 +11,7 @@ npm run dev
 
 ## Editing the wishlist
 
-All items live in `src/data/wishlist.js`. Each item has a `name`, `description`, `category`, `priority` (`high`, `medium`, `low`), and optional `price`, `link`, `image` and `icon`.
+All items live in `src/data/wishlist.js`. Each item has a `name`, `description`, `category`, and optional `price`, `link`, `image` and `icon`.
 
 The **View item →** link only appears on items that have a `link`.
 
@@ -20,7 +20,7 @@ The **View item →** link only appears on items that have a `link`.
 1. Put the picture in `public/images/`, for example `public/images/sweater.jpg`.
 2. Add `image: 'images/sweater.jpg'` to the item. A full `https://` URL also works.
 
-Pictures are cropped to fill a 4:3 frame. Items without an `image` show their `icon` emoji in the frame instead.
+Pictures are cropped to fill a 4:3 frame; add `imageFit: 'contain'` to show the whole picture instead (good for book covers). Items without an `image` show their `icon` emoji in the frame instead.
 
 ## Deploying to GitHub Pages
 

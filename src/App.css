@@ -223,10 +223,6 @@
   order: 2;
 }
 
-.priority-high { --accent: #e0757b; }
-.priority-medium { --accent: var(--amber); }
-.priority-low { --accent: #8fbf98; }
-
 .frame {
   --tilt: -1deg;
   aspect-ratio: 4 / 3;
@@ -260,6 +256,11 @@
   box-shadow: inset 0 0 0 1px rgba(80, 50, 20, 0.4);
 }
 
+.frame__img--contain {
+  object-fit: contain;
+  background: #fff;
+}
+
 .frame__img--placeholder {
   display: grid;
   place-items: center;
@@ -280,18 +281,7 @@
   text-align: right;
 }
 
-.row__tag {
-  display: inline-block;
-  padding-bottom: 2px;
-  font-style: italic;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  border-bottom: 1px solid var(--accent);
-}
-
 .row__category {
-  margin-left: 0.8rem;
   font-size: 0.85rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;

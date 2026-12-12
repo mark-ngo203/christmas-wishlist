@@ -24,6 +24,7 @@ export const wishlist = [
     icon: '🖋️',
     description: 'The blue Platinum Plaisir fountain pen.',
     category: 'Stationery',
+    price: '$24.99',
     link: 'https://www.amazon.ca/Platinum-Plaisir-Fountain-PGB-1000-1-M/dp/B003PRRKX0?th=1',
     image: 'images/platinum-plaisir.webp',
   },

@@ -34,6 +34,7 @@ export const wishlist = [
     icon: '📖',
     description: 'By Martin Kleppmann & Chris Riccomini, 2nd edition.',
     category: 'Books',
+    price: '$83',
     link: 'https://www.amazon.ca/Designing-Data-Intensive-Applications-Reliable-Maintainable/dp/1098119061/ref=pd_lpo_d_sccl_1/146-6035442-4150648?pd_rd_w=88xf7&content-id=amzn1.sym.d3f44101-6e04-446e-916c-a6ec5616982b&pf_rd_p=d3f44101-6e04-446e-916c-a6ec5616982b&pf_rd_r=NSN2244CMGTXTTRD0MCZ&pd_rd_wg=IBYHu&pd_rd_r=8bd75caa-e9c9-4c73-980e-5bd0058dcf97&pd_rd_i=1098119061&psc=1',
     image: 'images/designing-data-intensive-applications.png',
     imageFit: 'contain',
@@ -44,7 +45,9 @@ export const wishlist = [
     icon: '🕯️',
     description: 'Bath & Body Works Mahogany Teakwood Intense 3-wick candle.',
     category: 'Home',
+    price: '$16',
     link: 'https://www.bathandbodyworks.ca/en/p/mahogany-teakwood-intense-3-wick-candle-028013575',
+    image: 'images/mahogany-teakwood-candle.webp',
   },
   {
     id: 5,

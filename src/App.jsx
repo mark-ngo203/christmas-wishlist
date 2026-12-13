@@ -5,8 +5,6 @@ import TownScene from './components/TownScene.jsx'
 import { wishlist } from './data/wishlist.js'
 import './App.css'
 
-const PRIORITY_ORDER = { high: 0, medium: 1, low: 2 }
-
 function daysUntilChristmas() {
   const now = new Date()
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate())
@@ -26,9 +24,7 @@ export default function App() {
 
   const items = useMemo(
     () =>
-      wishlist
-        .filter((item) => category === 'All' || item.category === category)
-        .sort((a, b) => PRIORITY_ORDER[a.priority] - PRIORITY_ORDER[b.priority]),
+      wishlist.filter((item) => category === 'All' || item.category === category),
     [category],
   )
 
@@ -71,7 +67,6 @@ export default function App() {
           </ul>
         </main>
 
-        <footer className="footer">Sealed with care &amp; sent by snowfall</footer>
       </div>
     </>
   )

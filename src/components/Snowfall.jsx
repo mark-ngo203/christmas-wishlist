@@ -27,17 +27,38 @@ export default function Snowfall({ density = 0.00012 }) {
       }
     }
 
+    // Size the canvas to its CSS box (100lvh, see App.css) rather than
+    // window.innerHeight. On mobile, the address bar shows/hides as you
+    // start scrolling, which changes innerHeight and fires a burst of resize
+    // events. The large viewport height stays fixed through that, so the
+    // canvas is not resized. When it really does resize (rotation, desktop
+    // window resize), existing flakes keep their positions instead of being
+    // regenerated at random, so the snow never jumps.
     const resize = () => {
+      const rect = canvas.getBoundingClientRect()
+      const newWidth = Math.round(rect.width)
+      const newHeight = Math.round(rect.height)
+      if (newWidth === width && newHeight === height) return
+
       const dpr = window.devicePixelRatio || 1
-      width = window.innerWidth
-      height = window.innerHeight
+      if (width > 0 && newWidth !== width) {
+        const scaleX = newWidth / width
+        for (const f of flakes) f.x *= scaleX
+      }
+      width = newWidth
+      height = newHeight
       canvas.width = width * dpr
       canvas.height = height * dpr
-      canvas.style.width = `${width}px`
-      canvas.style.height = `${height}px`
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      // Add or drop flakes to keep the density; never reshuffle existing ones.
       const count = Math.round(width * height * density)
-      flakes = Array.from({ length: count }, () => makeFlake())
+      if (flakes.length > count) flakes.length = count
+      while (flakes.length < count) flakes.push(makeFlake())
+
+      // Changing canvas.width clears it; repaint right away so there is no
+      // blank frame (and so reduced-motion users keep their static snow).
+      draw()
     }
 
     const draw = () => {
@@ -69,13 +90,14 @@ export default function Snowfall({ density = 0.00012 }) {
       else frameId = requestAnimationFrame(tick)
     }
 
+    const observer = new ResizeObserver(resize)
     resize()
     start()
-    window.addEventListener('resize', resize)
+    observer.observe(canvas)
     reduceMotion.addEventListener('change', start)
     return () => {
       cancelAnimationFrame(frameId)
-      window.removeEventListener('resize', resize)
+      observer.disconnect()
       reduceMotion.removeEventListener('change', start)
     }
   }, [density])

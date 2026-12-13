@@ -76,7 +76,13 @@
 
 .snowfall {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Large viewport height: stays the same while mobile address bars
+     show/hide, so scrolling does not resize the canvas. */
+  height: 100vh;
+  height: 100lvh;
   pointer-events: none;
   z-index: 3;
 }

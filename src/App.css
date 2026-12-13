@@ -330,13 +330,6 @@
   border-bottom-style: solid;
 }
 
-.footer {
-  margin-top: 5rem;
-  text-align: center;
-  font-style: italic;
-  color: var(--cream-dim);
-}
-
 /* ---------- Phone ---------- */
 @media (max-width: 720px) {
   .page {

@@ -67,7 +67,6 @@ export default function App() {
           </ul>
         </main>
 
-        <footer className="footer">Sealed with care &amp; sent by snowfall</footer>
       </div>
     </>
   )
